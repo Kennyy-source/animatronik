@@ -308,6 +308,14 @@ html[class*="look-"] .hero .txt>h1{order:1}html[class*="look-"] .hero .txt>.thre
 
 /* C. Киноафиша */
 .look-c .hero h1{display:inline-block;align-self:flex-start;text-align:center}
+.look-c .hero .txt{align-items:center;text-align:center;width:max-content;max-width:min(680px,92vw);margin-left:clamp(16px,3.2vw,60px)}
+.look-c .hero h1{align-self:center}
+.look-c .hero p{max-width:520px;margin-left:auto;margin-right:auto}
+.look-c .credits{justify-content:center}
+html.look-c .hero .txt>.btn{align-self:center}
+html.look-c .hero .txt{padding-left:0;padding-right:0;margin-left:clamp(16px,2.5vw,48px);align-items:center;text-align:center;width:max-content;max-width:min(680px,92vw)}
+@media (max-width:820px){html.look-c .hero .txt{width:auto;margin:0 16px 80px}}
+@media (max-width:820px){.look-c .hero .txt{width:auto;margin:0 16px 80px}}
 .look-c h2{font-family:"Forum",serif;font-weight:400;letter-spacing:.04em;transform:none}
 .look-c h2 span span{transform:none!important}
 .look-c .contact h2{transform:none}
