@@ -377,7 +377,7 @@ html.look-c .hero .txt{padding-left:0;padding-right:0;margin-left:clamp(16px,2.5
   </div>
   <div class="stage2" id="stage2" hidden aria-hidden="true">
     <div class="s2in" id="s2in">
-      <video src="media/hero_girl_loop.mp4?v=4" poster="media/hero_girl.jpg?v=2" autoplay muted loop playsinline></video>
+      <video id="girlV" poster="media/hero_girl.jpg?v=3" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="fog"></div><div class="fog f2"></div>
     </div>
   </div>
@@ -514,6 +514,20 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 
 if(!['robot','photo'].includes(new URLSearchParams(location.search).get('hero'))){
+  // видео девушки: на маленьких экранах и медленной сети лёгкая версия; запуск с повтором
+  (()=>{
+    const gv=document.getElementById('girlV'); if(!gv) return;
+    const c=navigator.connection||{};
+    const light=innerWidth<900||c.saveData||/(^|-)2g/.test(c.effectiveType||'');
+    gv.muted=true; gv.defaultMuted=true; gv.setAttribute('muted','');
+    gv.src=light?'media/hero_girl_loop_720.mp4?v=5':'media/hero_girl_loop.mp4?v=5';
+    const tryPlay=()=>{ if(gv.paused) gv.play().catch(()=>{}); };
+    ['loadeddata','canplay','canplaythrough'].forEach(ev=>gv.addEventListener(ev,tryPlay));
+    ['pointerdown','touchstart','scroll','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true,once:true}));
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tryPlay(); });
+    let n=0; const t=setInterval(()=>{ tryPlay(); if(!gv.paused||++n>20) clearInterval(t); },700);
+    tryPlay();
+  })();
   const hv=document.querySelector('.hero video.bg'); hv.pause(); hv.remove();
   const st=document.getElementById('stage2'); st.hidden=false;
   const inner=document.getElementById('s2in');
@@ -546,12 +560,12 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 // экспонаты
 const works = [
-  {g:'reelsGrid', t:'Султан и Хюррем', tag:'рилс для ресторана, Казань', v:'media/k_syltan.mp4', p:'media/k_syltan.jpg'},
-  {g:'reelsGrid', t:'Шурале зовёт на Новый год', tag:'рилс для ресторана, Казань', v:'media/k_shyrale.mp4', p:'media/k_shyrale.jpg'},
-  {g:'reelsGrid', t:'Ленин', tag:'рилс для ресторана, Казань', v:'media/k_lenin.mp4', p:'media/k_lenin.jpg'},
-  {g:'wideGrid', t:'Зееловские высоты', tag:'документалка, фрагмент', v:'media/doc.mp4', p:'media/doc.jpg'},
-  {g:'wideGrid', t:'Native blood', tag:'короткий мульт, фрагмент', v:'media/burton.mp4', p:'media/burton.jpg'},
-  {g:'wideGrid', t:'Фотосалон Pixel', tag:'реклама', v:'media/pixel.mp4', p:'media/pixel.jpg'},
+  {g:'reelsGrid', t:'Султан и Хюррем', tag:'рилс для ресторана, Казань', v:'media/k_syltan.mp4?v=2', p:'media/k_syltan.jpg'},
+  {g:'reelsGrid', t:'Шурале зовёт на Новый год', tag:'рилс для ресторана, Казань', v:'media/k_shyrale.mp4?v=2', p:'media/k_shyrale.jpg'},
+  {g:'reelsGrid', t:'Ленин', tag:'рилс для ресторана, Казань', v:'media/k_lenin.mp4?v=2', p:'media/k_lenin.jpg'},
+  {g:'wideGrid', t:'Зееловские высоты', tag:'документалка, фрагмент', v:'media/doc.mp4?v=2', p:'media/doc.jpg'},
+  {g:'wideGrid', t:'Native blood', tag:'короткий мульт, фрагмент', v:'media/burton.mp4?v=2', p:'media/burton.jpg'},
+  {g:'wideGrid', t:'Фотосалон Pixel', tag:'реклама', v:'media/pixel.mp4?v=2', p:'media/pixel.jpg'},
 ];
 const cards=[];
 works.forEach((w,i)=>{
