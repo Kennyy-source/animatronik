@@ -396,7 +396,7 @@ html.look-c .hero .btn:hover{background:var(--threadc);border-color:var(--thread
   </div>
   <div class="stage2" id="stage2" hidden aria-hidden="true">
     <div class="s2in" id="s2in">
-      <video id="girlV" poster="media/hero_girl.jpg?v=3" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+      <video id="girlV" poster="media/hero_girl.jpg?v=4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="fog"></div><div class="fog f2"></div>
     </div>
   </div>
@@ -539,7 +539,7 @@ if(!['robot','photo'].includes(new URLSearchParams(location.search).get('hero'))
     const c=navigator.connection||{};
     const light=innerWidth<900||c.saveData||/(^|-)2g/.test(c.effectiveType||'');
     gv.muted=true; gv.defaultMuted=true; gv.setAttribute('muted','');
-    gv.src=light?'media/hero_girl_loop_720.mp4?v=5':'media/hero_girl_loop.mp4?v=5';
+    gv.src=light?'media/hero_girl_loop_720.mp4?v=6':'media/hero_girl_loop.mp4?v=6';
     const tryPlay=()=>{ if(gv.paused) gv.play().catch(()=>{}); };
     ['loadeddata','canplay','canplaythrough'].forEach(ev=>gv.addEventListener(ev,tryPlay));
     ['pointerdown','touchstart','scroll','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true,once:true}));
