@@ -12,7 +12,9 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a10'/%3E%3Ccircle cx='11' cy='15' r='4' fill='%23e01b24'/%3E%3Ccircle cx='21' cy='15' r='4' fill='%23e01b24'/%3E%3C/svg%3E">
-<link rel="preload" href="media/fonts/Underdog-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/Forum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/CormorantGaramond-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<script>(()=>{const l=new URLSearchParams(location.search).get('look'); document.documentElement.classList.add('look-'+(['a','b','c','old'].includes(l)?l:'c'));})();</script>
 <link rel="stylesheet" href="media/fonts.css">
 <link rel="stylesheet" href="media/fonts2.css">
 <style>
@@ -355,6 +357,8 @@ html.look-c .hero .btn{transition:background .35s,color .35s,border-color .35s}
 html.look-c .hero .btn:hover{background:var(--threadc);border-color:var(--threadc);color:var(--bone)}
 @media (hover:none){html.look-c .hero h1:hover > span{transform:none}}
 @media (prefers-reduced-motion:reduce){html.look-c .th-line{stroke-dashoffset:0}html.look-c .th-st{opacity:.9}}
+html .hero .txt>h1{opacity:1!important;animation-name:riseT}
+@keyframes riseT{from{transform:translateY(28px)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -387,16 +391,9 @@ html.look-c .hero .btn:hover{background:var(--threadc);border-color:var(--thread
 
 <main id="top">
 <section class="hero">
-  <video class="bg" src="media/hero_loop.mp4?v=3" poster="media/hero_poster.jpg?v=3" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="stage" id="stage" hidden aria-hidden="true">
-    <img src="media/hero_still.jpg" alt="">
-    <i class="glow eye" style="left:60.4%;top:27.1%"></i><i class="glow eye" style="left:62.1%;top:25.4%"></i>
-    <i class="glow flame" style="left:64.5%;top:74.5%"></i>
-    <div class="fog"></div><div class="fog f2"></div>
-  </div>
-  <div class="stage2" id="stage2" hidden aria-hidden="true">
+  <div class="stage2" id="stage2" aria-hidden="true">
     <div class="s2in" id="s2in">
-      <video id="girlV" poster="media/hero_girl.jpg?v=4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+      <video id="girlV" poster="media/hero_girl.webp?v=1" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="fog"></div><div class="fog f2"></div>
     </div>
   </div>
@@ -532,7 +529,7 @@ html.look-c .hero .btn:hover{background:var(--threadc);border-color:var(--thread
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 
-if(!['robot','photo'].includes(new URLSearchParams(location.search).get('hero'))){
+{
   // видео девушки: на маленьких экранах и медленной сети лёгкая версия; запуск с повтором
   (()=>{
     const gv=document.getElementById('girlV'); if(!gv) return;
@@ -547,7 +544,6 @@ if(!['robot','photo'].includes(new URLSearchParams(location.search).get('hero'))
     let n=0; const t=setInterval(()=>{ tryPlay(); if(!gv.paused||++n>20) clearInterval(t); },700);
     tryPlay();
   })();
-  const hv=document.querySelector('.hero video.bg'); hv.pause(); hv.remove();
   const st=document.getElementById('stage2'); st.hidden=false;
   const inner=document.getElementById('s2in');
   if(!matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -558,14 +554,9 @@ if(!['robot','photo'].includes(new URLSearchParams(location.search).get('hero'))
     st.style.transition='transform .8s cubic-bezier(.2,.8,.3,1)';
   }
 }
-// ?hero=photo — вариант первого экрана с чётким кадром вместо видео
-if(new URLSearchParams(location.search).get('hero')==='photo'){
-  const hv=document.querySelector('.hero video.bg'); hv.pause(); hv.remove();
-  document.getElementById('stage').hidden=false;
-}
 
 // вариант оформления первого экрана: ?look=a|b|c
-(()=>{const l=new URLSearchParams(location.search).get('look'); document.documentElement.classList.add('look-'+(['a','b','c','old'].includes(l)?l:'c'));})();
+
 // кривые буквы в заголовках
 document.querySelectorAll('.wob').forEach(el=>{
   el.innerHTML = el.innerHTML.split(/(<br>)/).map(part=>part==='<br>'?part:
